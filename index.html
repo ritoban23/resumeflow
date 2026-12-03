@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ResumeFlow – Resume versions</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;800&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app">
+    <nav class="side" aria-label="Main">
+      <a class="logo" href="#/resumes" aria-label="ResumeFlow home">
+        <svg viewBox="0 0 32 32" width="34" height="34" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#2d1650"/><path d="M10 8h9l4 4v12H10z" fill="#fff"/><path d="M13 15h7M13 18h7M13 21h4" stroke="#2d1650" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <span>resume<b>flow</b></span>
+      </a>
+      <a class="nav-item" id="nav-resumes" href="#/resumes">Resumes</a>
+      <a class="nav-item" id="nav-letters" href="#/letters">Cover letters</a>
+      <a class="nav-item" id="nav-tracker" href="#/tracker">Job tracker</a>
+      <a class="nav-item" id="nav-master" href="#/master">Master content</a>
+      <div class="side-foot">
+        <p class="warn" id="save-warn" hidden>⚠ Couldn't save to this browser. Export a backup now.</p>
+        <p class="note">Everything is stored in this browser only. Use “Export backup” on the Resumes page to keep a copy.</p>
+      </div>
+    </nav>
+    <main id="view" tabindex="-1"></main>
+  </div>
+
+  <div id="print-root" aria-hidden="true"></div>
+  <style id="page-style"></style>
+
+  <dialog id="dlg">
+    <form method="dialog">
+      <h2 id="dlg-title"></h2>
+      <p id="dlg-msg"></p>
+      <input id="dlg-input" type="text" maxlength="80" autocomplete="off" hidden>
+      <label id="dlg-choice-wrap" class="dlg-choice" hidden><span id="dlg-choice-label"></span><select id="dlg-select"></select></label>
+      <div class="dlg-actions">
+        <!-- OK is first in the DOM so Enter submits it; CSS shows it on the right. -->
+        <button id="dlg-ok" class="btn primary" value="ok">OK</button>
+        <button class="btn" value="cancel" formnovalidate>Cancel</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="vdlg">
+    <form method="dialog">
+      <h2>New version</h2>
+      <label class="field"><span>Name</span><input id="nv-name" required maxlength="80" autocomplete="off"></label>
+      <div class="row2">
+        <label class="field"><span>Start from</span><select id="nv-from"></select></label>
+        <label class="field"><span>Paper</span><select id="nv-paper"></select></label>
+      </div>
+      <span class="lbl">Template</span>
+      <div id="nv-templates" class="tplpick" role="radiogroup" aria-label="Template"></div>
+      <div class="dlg-actions">
+        <button class="btn primary" value="create">Create</button>
+        <button class="btn" value="cancel" formnovalidate>Cancel</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="jobdlg">
+    <form method="dialog">
+      <h2 id="jd-title"></h2>
+      <label class="field"><span>Company</span><input id="jd-company" required maxlength="100" autocomplete="off"></label>
+      <label class="field"><span>Role</span><input id="jd-role" maxlength="120" autocomplete="off"></label>
+      <div class="row2">
+        <label class="field"><span>Stage</span><select id="jd-status"></select></label>
+        <label class="field"><span>Date applied</span><input id="jd-date" type="date"></label>
+      </div>
+      <label class="field"><span>Job link</span><input id="jd-url" type="url" maxlength="500" placeholder="https://…" autocomplete="off"></label>
+      <div class="row2">
+        <label class="field"><span>Resume version sent</span><select id="jd-version"></select></label>
+        <label class="field"><span>Cover letter</span><select id="jd-letter"></select></label>
+      </div>
+      <label class="field"><span>Notes</span><textarea id="jd-notes" rows="4" maxlength="4000"></textarea></label>
+      <div class="dlg-actions">
+        <button class="btn primary" value="save">Save</button>
+        <button class="btn" value="cancel" formnovalidate>Cancel</button>
+        <button id="jd-del" class="btn danger" value="delete" formnovalidate>Delete</button>
+      </div>
+    </form>
+  </dialog>
+
+  <input id="file-input" type="file" accept="application/json,.json" hidden>
+  <script src="seed.js"></script>
+  <!-- Optional, git-ignored: your own starter data. A missing file is fine (404 is ignored). -->
+  <script src="seed.personal.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+# Personal data and local tooling: never commit these
+seed.personal.js
+.claude/
+.DS_Store
+*.pdf
+resumeflow-backup-*.json
+node_modules/
